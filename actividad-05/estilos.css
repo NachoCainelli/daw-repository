@@ -1,0 +1,810 @@
+/* ============================================================
+   estilos.css — Actividad 05: Responsive Design + Box Model
+   Noticia: LA NACION — Darderi vs. Zverev, Masters 1000 Roma
+   ============================================================ */
+
+/* ============================================================
+   RESET Y BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ============================================================
+   HEADER PRINCIPAL
+   ============================================================ */
+.site-header {
+  background-color: #0a2240;
+  color: #ffffff;
+  border-bottom: 3px solid #c8102e;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+/* Logo */
+.header-logo a {
+  font-family: "Georgia", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Navegación del header */
+.header-nav ul {
+  display: flex;
+  gap: 20px;
+}
+
+.header-nav a {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #cccccc;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  color: #ffffff;
+  border-bottom-color: #c8102e;
+  text-decoration: none;
+}
+
+/* Acciones del header */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-subscribe {
+  background-color: #c8102e;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn-subscribe:hover {
+  background-color: #a00d25;
+  text-decoration: none;
+}
+
+.btn-login {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #cccccc;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn-login:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* ============================================================
+   LAYOUT PRINCIPAL
+   ============================================================ */
+.main-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+/* ============================================================
+   BREADCRUMB
+   ============================================================ */
+.breadcrumb {
+  margin-bottom: 20px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.breadcrumb ol {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.breadcrumb li {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #666666;
+}
+
+.breadcrumb li + li::before {
+  content: "›";
+  margin: 0 6px;
+  color: #999999;
+}
+
+.breadcrumb a {
+  color: #0a2240;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   LAYOUT DEL ARTÍCULO (artículo + aside)
+   ============================================================ */
+.article-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ============================================================
+   ARTÍCULO
+   ============================================================ */
+.article {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* --- Encabezado del artículo --- */
+.article-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.article-category {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c8102e;
+  margin-bottom: 12px;
+  padding: 3px 8px;
+  border: 1px solid #c8102e;
+  border-radius: 2px;
+}
+
+.article-title {
+  font-family: "Georgia", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0a2240;
+  margin-bottom: 14px;
+}
+
+.article-subtitle {
+  font-family: "Georgia", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #444444;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+
+/* Meta del artículo */
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.article-source {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0a2240;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.article-meta-right {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.article-date,
+.article-reading-time {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #888888;
+}
+
+/* --- Imagen principal --- */
+.article-hero {
+  margin: 0;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.article-hero-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+}
+
+.article-hero-caption {
+  padding: 10px 32px;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #777777;
+  line-height: 1.4;
+  background-color: #f9f9f9;
+  border-top: 1px solid #e8e8e8;
+}
+
+.article-hero-credit {
+  display: block;
+  font-weight: 700;
+  color: #555555;
+  margin-top: 4px;
+}
+
+/* --- Cuerpo del artículo --- */
+.article-body {
+  padding: 28px 32px;
+}
+
+.article-body p {
+  font-family: "Georgia", serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #222222;
+  margin-bottom: 22px;
+}
+
+.article-body strong {
+  font-weight: 700;
+  color: #0a2240;
+}
+
+.article-body em {
+  font-style: italic;
+  color: #444444;
+}
+
+/* Cita / blockquote */
+.article-quote {
+  margin: 28px 0;
+  padding: 20px 28px;
+  border-left: 4px solid #c8102e;
+  background-color: #fafafa;
+  border-radius: 0 4px 4px 0;
+}
+
+.article-quote p {
+  font-family: "Georgia", serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #333333;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.article-quote cite {
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c8102e;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Footer del artículo (etiquetas) --- */
+.article-footer {
+  padding: 20px 32px 28px;
+  border-top: 1px solid #e8e8e8;
+  background-color: #fafafa;
+}
+
+.article-tags {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tags-label {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #888888;
+  padding-top: 4px;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0a2240;
+  background-color: #e8edf3;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tag:hover {
+  background-color: #0a2240;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.article-source-note {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #999999;
+}
+
+/* ============================================================
+   SIDEBAR (barra lateral)
+   ============================================================ */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-section {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+  padding: 0 0 8px;
+}
+
+.sidebar-title {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background-color: #0a2240;
+  padding: 10px 16px;
+  margin-bottom: 0;
+}
+
+.sidebar-list {
+  padding: 4px 0;
+}
+
+.sidebar-item {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-item:last-child {
+  border-bottom: none;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 12px 16px;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.sidebar-link:hover {
+  background-color: #f5f8fc;
+  text-decoration: none;
+}
+
+.sidebar-item-category {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c8102e;
+  margin-bottom: 4px;
+}
+
+.sidebar-item-title {
+  display: block;
+  font-family: "Georgia", serif;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   FOOTER DEL SITIO
+   ============================================================ */
+.site-footer {
+  background-color: #0a2240;
+  color: #cccccc;
+  margin-top: 60px;
+  padding: 40px 24px 20px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-family: "Georgia", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+
+.footer-nav {
+  margin-bottom: 24px;
+  border-top: 1px solid #1e3d5c;
+  border-bottom: 1px solid #1e3d5c;
+  padding: 16px 0;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.footer-nav a {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #aaaaaa;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-legal p {
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  color: #888888;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   MEDIA QUERIES — RESPONSIVE DESIGN
+   ============================================================ */
+
+/* --- TABLET (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+  /* Layout: sidebar debajo del artículo */
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Sidebar en fila horizontal */
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-section {
+    flex: 1 1 calc(50% - 12px);
+    min-width: 260px;
+  }
+
+  /* Título del artículo más pequeño */
+  .article-title {
+    font-size: 1.65rem;
+  }
+
+  /* Imagen principal menos alta */
+  .article-hero-img {
+    height: 340px;
+  }
+
+  /* Navegación del header */
+  .header-nav ul {
+    gap: 14px;
+  }
+
+  .header-nav a {
+    font-size: 0.72rem;
+  }
+}
+
+/* --- TABLET PEQUEÑA (max-width: 768px) --- */
+@media (max-width: 768px) {
+  /* Ocultar navegación principal del header */
+  .header-nav {
+    display: none;
+  }
+
+  .header-inner {
+    padding: 0 16px;
+  }
+
+  .header-logo a {
+    font-size: 1.25rem;
+  }
+
+  /* Layout principal */
+  .main-wrapper {
+    padding: 16px 16px 32px;
+  }
+
+  /* Encabezado del artículo */
+  .article-header {
+    padding: 20px 20px 16px;
+  }
+
+  .article-title {
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+
+  .article-subtitle {
+    font-size: 1rem;
+  }
+
+  /* Meta del artículo en columna */
+  .article-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .article-meta-right {
+    gap: 10px;
+  }
+
+  /* Imagen */
+  .article-hero-img {
+    height: 260px;
+  }
+
+  .article-hero-caption {
+    padding: 10px 20px;
+  }
+
+  /* Cuerpo del artículo */
+  .article-body {
+    padding: 20px 20px;
+  }
+
+  .article-body p {
+    font-size: 1rem;
+  }
+
+  .article-quote {
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  /* Footer del artículo */
+  .article-footer {
+    padding: 16px 20px 20px;
+  }
+
+  .article-tags {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Sidebar en columna */
+  .sidebar {
+    flex-direction: column;
+  }
+
+  .sidebar-section {
+    flex: 1 1 100%;
+  }
+
+  /* Footer del sitio */
+  .footer-nav ul {
+    gap: 8px 16px;
+  }
+}
+
+/* --- MÓVIL (max-width: 480px) --- */
+@media (max-width: 480px) {
+  /* Header */
+  .header-inner {
+    height: 52px;
+    padding: 0 12px;
+  }
+
+  .header-logo a {
+    font-size: 1.1rem;
+  }
+
+  .btn-subscribe {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+
+  .btn-login {
+    display: none;
+  }
+
+  /* Layout */
+  .main-wrapper {
+    padding: 12px 12px 28px;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    margin-bottom: 14px;
+  }
+
+  /* Artículo */
+  .article-header {
+    padding: 16px 16px 14px;
+  }
+
+  .article-category {
+    font-size: 0.65rem;
+    margin-bottom: 10px;
+  }
+
+  .article-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .article-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .article-source {
+    font-size: 0.75rem;
+  }
+
+  .article-date,
+  .article-reading-time {
+    font-size: 0.7rem;
+  }
+
+  /* Imagen */
+  .article-hero-img {
+    height: 200px;
+  }
+
+  .article-hero-caption {
+    padding: 8px 16px;
+    font-size: 0.7rem;
+  }
+
+  /* Cuerpo */
+  .article-body {
+    padding: 16px 16px;
+  }
+
+  .article-body p {
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+
+  .article-quote {
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+
+  .article-quote p {
+    font-size: 0.95rem;
+  }
+
+  /* Tags */
+  .article-footer {
+    padding: 14px 16px 18px;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+
+  /* Sidebar */
+  .sidebar-link {
+    padding: 10px 14px;
+  }
+
+  .sidebar-item-title {
+    font-size: 0.82rem;
+  }
+
+  /* Footer del sitio */
+  .site-footer {
+    padding: 28px 16px 16px;
+  }
+
+  .footer-logo {
+    font-size: 1.25rem;
+  }
+
+  .footer-nav ul {
+    gap: 6px 12px;
+  }
+
+  .footer-nav a {
+    font-size: 0.7rem;
+  }
+}
